@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "type": "tools",
+  "slug": "json_schema_contract_check",
+  "displayName": "JSON Manifest & Contract Validator",
+  "version": "1.0.0",
+  "category": "validation",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "audience": "agent_callable",
+  "description": "Validates a workspace JSON file for syntax correctness and required top-level fields.",
+  "runnerType": "script",
+  "mode": "read_only",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "relativePath": {
+        "type": "string",
+        "description": "Relative path to JSON file."
+      },
+      "requiredKeys": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Required top-level keys."
+      }
+    },
+    "required": [
+      "relativePath"
+    ]
+  },
+  "entry": "handler.js",
+  "permissions": [
+    "fs.workspace"
+  ],
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/json_schema_contract_check#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/json_schema_contract_check/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/json_schema_contract_check.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/json_schema_contract_check"
+  }
+}
